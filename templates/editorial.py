@@ -37,10 +37,12 @@ b{font-weight:600;color:#151515}.dark b{color:#fff}
 .num .t{font-size:32px;line-height:1.45;color:#3a3a3a}.dark .num .t{color:#d9d2c8}
 .num .t b{display:block;font-size:34px}
 .note{font-size:20px;color:#6b6258;margin-bottom:14px}
+.src{font-size:19px;opacity:.65;margin-bottom:16px}
 .handle{display:inline-block;margin-top:56px;font-weight:600;font-size:34px;border-bottom:3px solid #e07a26;padding-bottom:6px;align-self:flex-start}
 """
-def page(cls,left,right,body,footr='arraste ›'):
-    return f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body><div class='s {cls}'><div class='top'><span>{left}</span><span>{right}</span></div><div class='main'>{body}</div><div class='foot'><span>@rodrigolima.erp</span><span>{footr}</span></div></div></body></html>"
+HANDLE='@rodrigolima.erp'
+def page(cls,left,right,body,footr='arraste ›',src=''):
+    return f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body><div class='s {cls}'><div class='top'><span>{left}</span><span>{right}</span></div><div class='main'>{body}</div>{"<div class=src>"+src+"</div>" if src else ''}<div class='foot'><span>{HANDLE}</span><span>{footr}</span></div></div></body></html>"
 async def render(slides,prefix):
     async with async_playwright() as p:
         b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1080,'height':1350})
