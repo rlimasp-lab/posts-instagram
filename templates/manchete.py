@@ -34,6 +34,7 @@ b{font-weight:800}
 .paper .ghost{-webkit-text-stroke:3px rgba(20,20,20,.1)}.fire .ghost{-webkit-text-stroke:3px rgba(20,20,20,.12)}
 .stamp{display:inline-block;align-self:flex-start;font-family:AntX;font-size:92px;letter-spacing:6px;color:#de2a17;border:8px solid #de2a17;padding:6px 34px 0;transform:rotate(-7deg);position:relative;margin-bottom:60px;opacity:.9}
 .stamp:after{content:'';position:absolute;left:-30px;right:-30px;top:50%;height:12px;background:#141414;transform:rotate(4deg)}
+.stamp.nostrike:after{display:none}
 .cols{display:flex;gap:28px;margin-top:44px}
 .col{flex:1;padding:34px 32px;border-radius:6px}
 .col.a{border:2px solid rgba(244,239,232,.3)}
